@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة النسبة الموزونة</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2ecc71;
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        #result-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>حاسبة الموزونة</h2>
+    
+    <div class="input-group">
+        <label>المعدل التراكمي للثانوية</label>
+        <input type="number" id="hs" placeholder="أدخل نسبتك (مثلاً 98)" min="0" max="100">
+    </div>
+
+    <div class="input-group">
+        <label>درجة القدرات</label>
+        <input type="number" id="q" placeholder="أدخل درجتك" min="0" max="100">
+    </div>
+
+    <div class="input-group">
+        <label>درجة التحصيلي</label>
+        <input type="number" id="t" placeholder="اختياري (اتركه فارغاً للحسبة الثنائية)" min="0" max="100">
+    </div>
+
+    <button onclick="calculate()">أحسب النسبة الآن</button>
+
+    <div id="result-box">
+        <span id="result-text"></span>
+        <span id="result-value" class="result-value"></span>
+    </div>
+
+    <p class="note">سيتم تقسيم النسبة (50/50) في حال عدم إدخال درجة التحصيلي.</p>
+</div>
+
+<script>
+    function calculate() {
+        const hs = parseFloat(document.getElementById('hs').value);
+        const q = parseFloat(document.getElementById('q').value);
+        const tInput = document.getElementById('t').value;
+        const resultBox = document.getElementById('result-box');
+        const resultText = document.getElementById('result-text');
+        const resultValue = document.getElementById('result-value');
+
+        if (isNaN(hs) || isNaN(q)) {
+            alert("فضلاً أدخل درجات الثانوية والقدرات");
+            return;
+        }
+
+        let finalScore = 0;
+        
+        if (tInput === "") {
+            finalScore = (hs * 0.5) + (q * 0.5);
+            resultText.innerText = "نسبتك الموزونة (ثنائي):";
+        } else {
+            const t = parseFloat(tInput);
+            finalScore = (hs * 0.3) + (q * 0.3) + (t * 0.4);
+            resultText.innerText = "نسبتك الموزونة (ثلاثي):";
+        }
+
+        resultBox.style.display = "block";
+        resultBox.style.backgroundColor = "#e8f5e9";
+        resultValue.innerText = finalScore.toFixed(2) + "%";
+    }
+</script>
+
+</body>
+</html>
